@@ -1,0 +1,34 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache/
+.cache/
+
+# Virtual environments
+.venv
+
+.env
+
+# Local CAD output
+out/
+output/
+
+# Host-local files; tracked skill symlinks are added explicitly
+.pi/*
+!.pi/skills/
+!.pi/skills/cadflow
+.claude/*
+!.claude/skills/
+!.claude/skills/cadflow
+
+.DS_Store
+
+# CAD/export artifacts
+*.step
+*.stl
+*.glb
+*.dxf
