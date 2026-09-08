@@ -1,14 +1,50 @@
-# CadFlow Skill
+<p align="center">
+  <img src="docs/assets/cadflow-logo.png" width="168" alt="CadFlow logo">
+</p>
+
+<h1 align="center">CadFlow Skill</h1>
+
+<p align="center">
+  <strong>A self-contained Agent Skill for CadFlow</strong>
+</p>
+
+<p align="center">
+  Install the same directory into Codex, Pi, or Claude Code. The host agent
+  prepares a CadFlow environment, then writes and runs ordinary Python.
+</p>
+
+<p align="center">
+  <sub>Developed by</sub><br>
+  <img src="docs/assets/coserve-ai-logo.png" width="220" alt="Coserve AI">
+</p>
+
+<p align="center">
+  <a href="https://www.python.org/"><img alt="Python 3.12 / 3.13" src="https://img.shields.io/badge/Python-3.12%20%7C%203.13-3776AB?logo=python&logoColor=white"></a>
+  <a href="https://pypi.org/project/cadflow/0.2.0/"><img alt="CadFlow 0.2.0" src="https://img.shields.io/badge/CadFlow-0.2.0-2563EB"></a>
+  <img alt="Platforms Linux x86-64 and macOS arm64" src="https://img.shields.io/badge/Platforms-Linux%20x86--64%20%7C%20macOS%20arm64-555555">
+  <a href="https://agentskills.io/specification"><img alt="Agent Skill" src="https://img.shields.io/badge/Agent%20Skill-Specification-7C3AED"></a>
+  <a href="https://github.com/yhz5613813/CadFlow"><img alt="CadFlow repository" src="https://img.shields.io/badge/CadFlow-GitHub-181717?logo=github&logoColor=white"></a>
+  <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/License-MIT-0F766E"></a>
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
+  <a href="#what-you-get">What you get</a> ·
+  <a href="#install-the-skill">Install</a> ·
+  <a href="#use-it">Use it</a> ·
+  <a href="#maintainer-checks">Maintainer checks</a>
+</p>
+
+---
 
 A self-contained [Agent Skill](https://agentskills.io/specification) for
 modeling CAD geometry with [CadFlow](https://pypi.org/project/cadflow/0.2.0/).
-Install the same directory into Codex, Pi, or Claude Code. The host agent
-prepares a CadFlow environment, then writes and runs ordinary Python.
-
 CadFlow is the modeling interface. This repository is not a CAD agent, backend,
 Viewer, or execution service.
-
-English · [简体中文](README.zh-CN.md)
 
 ## What you get
 

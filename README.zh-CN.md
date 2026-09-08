@@ -1,14 +1,49 @@
-# CadFlow Skill
+<p align="center">
+  <img src="docs/assets/cadflow-logo.png" width="168" alt="CadFlow logo">
+</p>
+
+<h1 align="center">CadFlow Skill</h1>
+
+<p align="center">
+  <strong>面向 CadFlow 的独立 Agent Skill</strong>
+</p>
+
+<p align="center">
+  同一目录可用于 Codex、Pi 和 Claude Code。宿主 agent 按 Skill 准备 CadFlow
+  环境，再用自己的文件与终端工具编写、运行普通 Python 程序。
+</p>
+
+<p align="center">
+  <sub>由 Coserve AI 开发</sub><br>
+  <img src="docs/assets/coserve-ai-logo.png" width="220" alt="Coserve AI">
+</p>
+
+<p align="center">
+  <a href="https://www.python.org/"><img alt="Python 3.12 / 3.13" src="https://img.shields.io/badge/Python-3.12%20%7C%203.13-3776AB?logo=python&logoColor=white"></a>
+  <a href="https://pypi.org/project/cadflow/0.2.0/"><img alt="CadFlow 0.2.0" src="https://img.shields.io/badge/CadFlow-0.2.0-2563EB"></a>
+  <img alt="支持 Linux x86-64 和 macOS arm64" src="https://img.shields.io/badge/Platforms-Linux%20x86--64%20%7C%20macOS%20arm64-555555">
+  <a href="https://agentskills.io/specification"><img alt="Agent Skill" src="https://img.shields.io/badge/Agent%20Skill-Specification-7C3AED"></a>
+  <a href="https://github.com/yhz5613813/CadFlow"><img alt="CadFlow 仓库" src="https://img.shields.io/badge/CadFlow-GitHub-181717?logo=github&logoColor=white"></a>
+  <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/License-MIT-0F766E"></a>
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
+  <a href="#内容">内容</a> ·
+  <a href="#安装-skill">安装</a> ·
+  <a href="#使用">使用</a> ·
+  <a href="#维护检查">维护检查</a>
+</p>
+
+---
 
 面向 [CadFlow](https://pypi.org/project/cadflow/0.2.0/) 的一份可独立安装
-[Agent Skill](https://agentskills.io/specification)。同一目录可用于 Codex、Pi
-和 Claude Code。宿主 agent 按 Skill 准备 CadFlow 环境，再用自己的文件与终端
-工具编写、运行普通 Python 程序。
-
-CadFlow 原生 Python API 是唯一建模接口。本仓库不再提供 CAD agent、后端、
-Viewer 或执行服务。
-
-[English](README.md) · 简体中文
+[Agent Skill](https://agentskills.io/specification)。CadFlow 原生 Python API
+是唯一建模接口。本仓库不再提供 CAD agent、后端、Viewer 或执行服务。
 
 ## 内容
 
