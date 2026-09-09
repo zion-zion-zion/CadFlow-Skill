@@ -1,7 +1,7 @@
 [project]
 name = "cadflow-skill"
 version = "0.1.0"
-description = "A self-contained CadFlow skill for Codex, Pi, and Claude Code"
+description = "A self-contained CadFlow skill installed with npx skills add"
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.12,<3.14"

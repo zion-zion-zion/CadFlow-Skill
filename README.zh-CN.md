@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  同一目录可用于 Codex、Pi 和 Claude Code。宿主 agent 按 Skill 准备 CadFlow
-  环境，再用自己的文件与终端工具编写、运行普通 Python 程序。
+  用 <code>npx skills add</code> 装到 Codex、Pi、Claude Code，或 Skills CLI
+  支持的其他 agent。宿主再准备 CadFlow 环境，编写并运行普通 Python。
 </p>
 
 <p align="center">
@@ -23,6 +23,7 @@
   <a href="https://pypi.org/project/cadflow/0.2.0/"><img alt="CadFlow 0.2.0" src="https://img.shields.io/badge/CadFlow-0.2.0-2563EB"></a>
   <img alt="支持 Linux x86-64 和 macOS arm64" src="https://img.shields.io/badge/Platforms-Linux%20x86--64%20%7C%20macOS%20arm64-555555">
   <a href="https://agentskills.io/specification"><img alt="Agent Skill" src="https://img.shields.io/badge/Agent%20Skill-Specification-7C3AED"></a>
+  <a href="https://skills.sh/zion-zion-zion/CadFlow-Skill"><img alt="skills.sh" src="https://skills.sh/b/zion-zion-zion/CadFlow-Skill"></a>
   <a href="https://github.com/yhz5613813/CadFlow"><img alt="CadFlow 仓库" src="https://img.shields.io/badge/CadFlow-GitHub-181717?logo=github&logoColor=white"></a>
   <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/License-MIT-0F766E"></a>
 </p>
@@ -65,42 +66,28 @@ Skill 对应 **CadFlow 0.2.0**。PyPI 当前 wheel：
 
 ## 安装 Skill
 
-正文在 `skills/cadflow`。本仓库同时把该目录链接到 `.agents/skills/cadflow`、
-`.pi/skills/cadflow` 和 `.claude/skills/cadflow`，克隆后 Codex / Pi / Claude Code
-可按项目 Skill 加载，无需复制三份。在其他工作目录里，把同一文件夹链过去：
-
-### Pi
+用 [Skills CLI](https://github.com/vercel-labs/skills) 从 GitHub 安装：
 
 ```bash
-mkdir -p ~/.pi/agent/skills
-ln -sfn /path/to/CadFlow-Skill/skills/cadflow ~/.pi/agent/skills/cadflow
+npx skills add zion-zion-zion/CadFlow-Skill
 ```
 
-项目内：`mkdir -p .pi/skills && ln -sfn ../skills/cadflow .pi/skills/cadflow`。
-也可用 `pi --skill /path/to/skills/cadflow`。命令：`/skill:cadflow`。
-
-### Codex
+CLI 会发现 `skills/cadflow`，并写入你选中的 agent 的 skill 目录。`-g` 装到用户级，
+`-a` 指定 agent，`-y` 跳过确认：
 
 ```bash
-mkdir -p ~/.agents/skills
-ln -sfn /path/to/CadFlow-Skill/skills/cadflow ~/.agents/skills/cadflow
+npx skills add zion-zion-zion/CadFlow-Skill -g -a pi -a claude-code -a codex -y
 ```
 
-项目内：`mkdir -p .agents/skills && ln -sfn ../skills/cadflow .agents/skills/cadflow`。
-Codex 会扫描从工作目录到仓库根的 `.agents/skills`，以及 `~/.agents/skills`。
-用 `$cadflow` 或 `/skills`。
-
-### Claude Code
-
-```bash
-mkdir -p ~/.claude/skills
-ln -sfn /path/to/CadFlow-Skill/skills/cadflow ~/.claude/skills/cadflow
-```
-
-项目内：`mkdir -p .claude/skills && ln -sfn ../skills/cadflow .claude/skills/cadflow`。
-命令：`/cadflow`。Claude Code 需要先登录（`claude` / `/login`）才会加载项目 Skill。
-
+只查看、不安装：`npx skills add zion-zion-zion/CadFlow-Skill --list`。
 安装后的 Skill 不得依赖该目录之外的仓库文件。
+
+检索和浏览在 [skills.sh](https://skills.sh)。没有单独投稿入口：目录根据
+Skills CLI 对公开 GitHub 仓库的安装记录收录。收录后的页面是
+[skills.sh/zion-zion-zion/CadFlow-Skill/cadflow](https://skills.sh/zion-zion-zion/CadFlow-Skill/cadflow)。
+
+本仓库已把 `skills/cadflow` 链接到 `.agents/skills`、`.pi/skills` 和
+`.claude/skills`，在此工作目录里 Codex / Pi / Claude Code 可直接加载。
 
 ## 使用
 
@@ -133,6 +120,7 @@ uv pip install --python .venv/bin/python cadflow==0.2.0 pytest pyyaml
 .venv/bin/python skills/cadflow/examples/mounting_plate.py
 .venv/bin/python skills/cadflow/examples/hinge_assembly.py
 .venv/bin/python skills/cadflow/examples/sleeve_panel.py
+npx skills add . --list
 ```
 
 这些测试只检查分发完整性和示例能否对着发布包跑通，不是用户建模管线。

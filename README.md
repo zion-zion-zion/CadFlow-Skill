@@ -9,8 +9,9 @@
 </p>
 
 <p align="center">
-  Install the same directory into Codex, Pi, or Claude Code. The host agent
-  prepares a CadFlow environment, then writes and runs ordinary Python.
+  Install with <code>npx skills add</code> into Codex, Pi, Claude Code, or
+  any agent the Skills CLI supports. The host then prepares CadFlow and
+  writes ordinary Python.
 </p>
 
 <p align="center">
@@ -23,6 +24,7 @@
   <a href="https://pypi.org/project/cadflow/0.2.0/"><img alt="CadFlow 0.2.0" src="https://img.shields.io/badge/CadFlow-0.2.0-2563EB"></a>
   <img alt="Platforms Linux x86-64 and macOS arm64" src="https://img.shields.io/badge/Platforms-Linux%20x86--64%20%7C%20macOS%20arm64-555555">
   <a href="https://agentskills.io/specification"><img alt="Agent Skill" src="https://img.shields.io/badge/Agent%20Skill-Specification-7C3AED"></a>
+  <a href="https://skills.sh/zion-zion-zion/CadFlow-Skill"><img alt="skills.sh" src="https://skills.sh/b/zion-zion-zion/CadFlow-Skill"></a>
   <a href="https://github.com/yhz5613813/CadFlow"><img alt="CadFlow repository" src="https://img.shields.io/badge/CadFlow-GitHub-181717?logo=github&logoColor=white"></a>
   <a href="LICENSE"><img alt="License MIT" src="https://img.shields.io/badge/License-MIT-0F766E"></a>
 </p>
@@ -66,44 +68,30 @@ PyPI metadata lists a wider Python range; only those two wheels exist for
 
 ## Install the skill
 
-The canonical skill is `skills/cadflow`. This checkout also links that directory
-into `.agents/skills/cadflow`, `.pi/skills/cadflow`, and `.claude/skills/cadflow`
-so Codex, Pi, and Claude Code load it as a project skill without copying the
-body. For other working directories, symlink the same folder:
-
-### Pi
+Install from GitHub with the [Skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-mkdir -p ~/.pi/agent/skills
-ln -sfn /path/to/CadFlow-Skill/skills/cadflow ~/.pi/agent/skills/cadflow
+npx skills add zion-zion-zion/CadFlow-Skill
 ```
 
-Project install: `mkdir -p .pi/skills && ln -sfn ../skills/cadflow .pi/skills/cadflow`.
-Pi also loads `--skill /path/to/skills/cadflow`. Invoke with `/skill:cadflow`.
-
-### Codex
+The CLI finds `skills/cadflow` and copies it into the skill directories of the
+agents you select. Use `-g` for a user-wide install, `-a` to name agents, and
+`-y` to skip prompts:
 
 ```bash
-mkdir -p ~/.agents/skills
-ln -sfn /path/to/CadFlow-Skill/skills/cadflow ~/.agents/skills/cadflow
+npx skills add zion-zion-zion/CadFlow-Skill -g -a pi -a claude-code -a codex -y
 ```
 
-Project install: `mkdir -p .agents/skills && ln -sfn ../skills/cadflow .agents/skills/cadflow`.
-Codex scans `.agents/skills` from the working directory up to the repo root,
-then `~/.agents/skills`. Mention `$cadflow` or type `/skills`.
-
-### Claude Code
-
-```bash
-mkdir -p ~/.claude/skills
-ln -sfn /path/to/CadFlow-Skill/skills/cadflow ~/.claude/skills/cadflow
-```
-
-Project install: `mkdir -p .claude/skills && ln -sfn ../skills/cadflow .claude/skills/cadflow`.
-Invoke with `/cadflow`. Claude Code must be logged in (`claude` / `/login`) before
-it will load project skills.
-
+Preview without installing: `npx skills add zion-zion-zion/CadFlow-Skill --list`.
 After install the skill must not read files outside that directory.
+
+Search and browse at [skills.sh](https://skills.sh). There is no submission
+form: the directory indexes public GitHub repositories from Skills CLI installs.
+Once listed, the page is
+[skills.sh/zion-zion-zion/CadFlow-Skill/cadflow](https://skills.sh/zion-zion-zion/CadFlow-Skill/cadflow).
+
+This checkout already links `skills/cadflow` into `.agents/skills`, `.pi/skills`,
+and `.claude/skills`, so Codex, Pi, and Claude Code load it while you work here.
 
 ## Use it
 
@@ -139,6 +127,7 @@ uv pip install --python .venv/bin/python cadflow==0.2.0 pytest pyyaml
 .venv/bin/python skills/cadflow/examples/mounting_plate.py
 .venv/bin/python skills/cadflow/examples/hinge_assembly.py
 .venv/bin/python skills/cadflow/examples/sleeve_panel.py
+npx skills add . --list
 ```
 
 These tests confirm the skill archive and that the bundled examples still run

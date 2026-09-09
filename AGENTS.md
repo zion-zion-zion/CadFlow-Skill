@@ -10,11 +10,24 @@ rebuild a CAD agent, FastAPI backend, Viewer, executor, or benchmark platform.
 - `tests/` — distribution integrity plus example execution against CadFlow
   0.2.0 from PyPI. These tests are maintainer checks, not a user modeling
   pipeline.
-- `README.md` / `README.zh-CN.md` — install the same skill into Codex, Pi, or
-  Claude Code.
+- `README.md` / `README.zh-CN.md` — users install with
+  `npx skills add zion-zion-zion/CadFlow-Skill`.
 
 The skill directory is self-contained. After install, hosts must not need any
-file outside `skills/cadflow/`.
+file outside `skills/cadflow/`. Keep `SKILL.md` under `skills/cadflow/` so the
+Skills CLI can discover it; do not move the skill to the repository root.
+
+## Distribution
+
+Canonical install:
+
+```bash
+npx skills add zion-zion-zion/CadFlow-Skill
+```
+
+skills.sh indexes public GitHub repositories from those CLI installs. There is
+no submission form. Local host symlinks in this checkout are for developing the
+skill here, not the user install path.
 
 ## CadFlow version
 
@@ -32,6 +45,7 @@ uv pip install --python .venv/bin/python cadflow==0.2.0 pytest pyyaml
 .venv/bin/python skills/cadflow/examples/mounting_plate.py
 .venv/bin/python skills/cadflow/examples/hinge_assembly.py
 .venv/bin/python skills/cadflow/examples/sleeve_panel.py
+npx skills add . --list
 ```
 
 ## Skill writing

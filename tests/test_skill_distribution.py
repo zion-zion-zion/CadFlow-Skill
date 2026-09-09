@@ -86,6 +86,13 @@ def test_openai_metadata_is_optional_and_local() -> None:
     assert "$cadflow" in payload["interface"]["default_prompt"]
 
 
+def test_readme_documents_skills_cli_install() -> None:
+    command = "npx skills add zion-zion-zion/CadFlow-Skill"
+    for relative in ("README.md", "README.zh-CN.md", "AGENTS.md"):
+        text = (REPO_ROOT / relative).read_text(encoding="utf-8")
+        assert command in text, f"{relative} must document the Skills CLI install"
+
+
 def test_host_discovery_links_point_at_the_same_skill() -> None:
     for relative in (
         Path(".agents/skills/cadflow"),
