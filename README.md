@@ -35,63 +35,32 @@
 </p>
 
 <p align="center">
-  <a href="#what-you-get">What you get</a> ·
-  <a href="#install-the-skill">Install</a> ·
+  <a href="#install">Install</a> ·
   <a href="#use-it">Use it</a> ·
-  <a href="#maintainer-checks">Maintainer checks</a>
+  <a href="#requirements">Requirements</a>
 </p>
 
 ---
 
-A self-contained [Agent Skill](https://agentskills.io/specification) for
-modeling CAD geometry with [CadFlow](https://pypi.org/project/cadflow/0.2.0/).
-CadFlow is the modeling interface. This repository is not a CAD agent, backend,
-Viewer, or execution service.
+An [Agent Skill](https://agentskills.io/specification) for modeling CAD
+geometry with [CadFlow](https://pypi.org/project/cadflow/0.2.0/). After
+install, ask the host agent to model a part, assembly, or static flexible
+shell. It prepares CadFlow and writes ordinary Python.
 
-## What you get
-
-```text
-skills/cadflow/
-├── SKILL.md                 # trigger, environment, minimal pattern
-├── agents/openai.yaml       # optional Codex / ChatGPT display metadata
-├── references/              # API, pitfalls, inspect/export
-└── examples/                # part, assembly, and flexible-shell programs
-```
-
-The skill targets **CadFlow 0.2.0** on PyPI. Published wheels:
-
-- CPython 3.12 on Linux x86_64 (`manylinux_2_31`)
-- CPython 3.13 on macOS 12+ arm64
-
-PyPI metadata lists a wider Python range; only those two wheels exist for
-0.2.0. Installer errors on other platforms are package-publish limits.
-
-## Install the skill
-
-Install from GitHub with the [Skills CLI](https://github.com/vercel-labs/skills):
+## Install
 
 ```bash
 npx skills add zion-zion-zion/CadFlow-Skill
 ```
 
-The CLI finds `skills/cadflow` and copies it into the skill directories of the
-agents you select. Use `-g` for a user-wide install, `-a` to name agents, and
-`-y` to skip prompts:
+Install for the current user, without prompts:
 
 ```bash
-npx skills add zion-zion-zion/CadFlow-Skill -g -a pi -a claude-code -a codex -y
+npx skills add zion-zion-zion/CadFlow-Skill -g -y
 ```
 
-Preview without installing: `npx skills add zion-zion-zion/CadFlow-Skill --list`.
-After install the skill must not read files outside that directory.
-
-Search and browse at [skills.sh](https://skills.sh). There is no submission
-form: the directory indexes public GitHub repositories from Skills CLI installs.
-Once listed, the page is
-[skills.sh/zion-zion-zion/CadFlow-Skill/cadflow](https://skills.sh/zion-zion-zion/CadFlow-Skill/cadflow).
-
-This checkout already links `skills/cadflow` into `.agents/skills`, `.pi/skills`,
-and `.claude/skills`, so Codex, Pi, and Claude Code load it while you work here.
+Browse the skill at
+[skills.sh](https://skills.sh/zion-zion-zion/CadFlow-Skill/cadflow).
 
 ## Use it
 
@@ -114,24 +83,14 @@ with cad.Model() as model:
 PY
 ```
 
-You do not need this repository's old backend, Viewer, model API keys, or a
-self-hosted executor. Host model credentials belong to Codex / Pi / Claude
-Code, not to CadFlow.
+## Requirements
 
-## Maintainer checks
+CadFlow **0.2.0** wheels:
 
-```bash
-uv venv --python 3.13 .venv
-uv pip install --python .venv/bin/python cadflow==0.2.0 pytest pyyaml
-.venv/bin/python -m pytest
-.venv/bin/python skills/cadflow/examples/mounting_plate.py
-.venv/bin/python skills/cadflow/examples/hinge_assembly.py
-.venv/bin/python skills/cadflow/examples/sleeve_panel.py
-npx skills add . --list
-```
+- CPython 3.12 on Linux x86_64 (`manylinux_2_31`)
+- CPython 3.13 on macOS 12+ arm64
 
-These tests confirm the skill archive and that the bundled examples still run
-against the published wheel. They are not a user-facing modeling pipeline.
+Installer errors on other platforms are package-publish limits.
 
 ## License
 

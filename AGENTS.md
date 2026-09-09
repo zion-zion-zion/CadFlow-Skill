@@ -10,8 +10,10 @@ rebuild a CAD agent, FastAPI backend, Viewer, executor, or benchmark platform.
 - `tests/` — distribution integrity plus example execution against CadFlow
   0.2.0 from PyPI. These tests are maintainer checks, not a user modeling
   pipeline.
-- `README.md` / `README.zh-CN.md` — users install with
-  `npx skills add zion-zion-zion/CadFlow-Skill`.
+- `README.md` / `README.zh-CN.md` — user-facing install and usage only.
+  Canonical command: `npx skills add zion-zion-zion/CadFlow-Skill`.
+  Do not put maintainer checks, repo internals, or skills.sh indexing
+  notes in the READMEs.
 
 The skill directory is self-contained. After install, hosts must not need any
 file outside `skills/cadflow/`. Keep `SKILL.md` under `skills/cadflow/` so the
