@@ -1,9 +1,9 @@
 ---
 name: cadflow
-description: CadFlow Python CAD modeling from PyPI. Use when writing or editing a CadFlow program for a mechanical part, assembly, static cloth, membrane, or garment, preparing a compatible CadFlow environment, exporting STEP, STL, or OBJ, or inspecting CadFlow solids and flexible meshes. CadFlow's native Python API is the modeling interface.
+description: CadFlow Python CAD modeling from PyPI. Use for mechanical parts, smooth domes, point-grid surface fitting, assemblies, static cloth, membranes, garments, compatible CadFlow environments, STEP/STL/OBJ export, and inspection of solids, open surfaces and flexible meshes.
 license: MIT
-compatibility: Requires a published CadFlow 0.2.0 wheel (Python 3.12 on Linux x86_64 manylinux_2_31, or Python 3.13 on macOS 12+ arm64), uv or pip, and network access to PyPI.
 metadata:
+  compatibility: Requires a published CadFlow 0.2.0 wheel (Python 3.12 on Linux x86_64 manylinux_2_31, or Python 3.13 on macOS 12+ arm64), uv or pip, and network access to PyPI.
   cadflow_version: "0.2.0"
   pypi: "https://pypi.org/project/cadflow/0.2.0/"
 ---
@@ -75,6 +75,13 @@ with cad.Model() as model:
 ```
 
 - One rigid manufactured solid: `cad.Model` / `cad.Shape`.
+- A smooth lid, dome or bowl is not an assembly of rings. Use an exact
+  spherical shell or a continuous profile, not a stack of cones. Keep real
+  fittings separate when requested.
+- For freeform surfaces, distinguish measured points from control points.
+  Check the design envelope **before meshing**. A successful `validate()`
+  does not prove fit accuracy. Preserve the input grid and requested tolerance
+  on failure. See [surface recipes](references/surfaces.md).
 - Separately manufactured parts, placements, connectors, or joints: the
   replayable Part/Assembly API.
 - Static cloth, leather, membranes, draped panels, garments: `cadflow.flexible`.
@@ -93,6 +100,7 @@ entry function, project layout, tool-call order, or review stage.
 | When | Read |
 | --- | --- |
 | Constructors, sketches, booleans, fillets | [references/part-api.md](references/part-api.md) |
+| Domes, curved walls, open patches, unstable fits | [references/surfaces.md](references/surfaces.md) |
 | Parts, placements, connectors, constraints | [references/assembly-api.md](references/assembly-api.md) |
 | Cloth, membranes, garments | [references/flexible-api.md](references/flexible-api.md) |
 | Measure, validate, import, export | [references/inspect-export.md](references/inspect-export.md) |

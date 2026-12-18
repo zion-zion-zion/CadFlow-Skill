@@ -20,7 +20,8 @@ On a `cad.Shape` from `cad.Model`:
 | `mesh(deflection=0.1)` | Triangle buffer |
 
 Compare bbox extents (`xmax - xmin`), not only the origin. A valid solid with
-the wrong size is a failed deliverable.
+the wrong size is a failed deliverable. For open surfaces, use the
+[surface checks](surfaces.md) instead of the closed-solid test below.
 
 ```python
 report = part.validate().to_dict()
@@ -46,8 +47,9 @@ with cad.Model() as model:
 ```
 
 `Model.import_step`, `import_brep`, and `import_stl` reopen files produced by
-this package. After export, reopen the STEP and compare volume, bbox, and
-solid count with the in-memory shape. File existence is not enough.
+this package. Compare the reopened STEP with the in-memory shape: area,
+bounds and face types for surfaces, plus volume and solid count for closed
+bodies. File existence is not enough.
 
 Replayable solids and assembly compounds use:
 
